@@ -19,12 +19,14 @@ receive() external payable{}
         uint value = 10 ether;
          stake.stake{value:value}();
          assert(stake.totalStake()==value);
+         assert(stake.stakesOf()== value);
     }
 
 function test_unstake() public {
-    uint value = 9 ether;
+uint value = 10 ether;
 stake.stake{value:value}();
-stake.unstake{value:value}(value);
-assert(stake.totalStake()==0);
+stake.unstake(1 ether);
+assert(stake.totalStake()== 9 ether);
+assert(stake.stakesOf()== 9 ether);
 }
 }

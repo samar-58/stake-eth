@@ -14,7 +14,7 @@ stakes[msg.sender] += msg.value;
 totalStake += msg.value;
 }
 
-function unstake(uint _amount) public payable {
+function unstake(uint _amount) public {
 
 require(_amount > 0,"Invalid amount");
 require(stakes[msg.sender] >= _amount, "Insufficient stake");
@@ -24,6 +24,9 @@ totalStake -= _amount;
 
 (bool sent,)=payable(msg.sender).call{value:_amount}("");
 require(sent,"Ether not sent");
+}
 
+function stakesOf() public view returns(uint){
+return stakes[msg.sender];
 }
 }
