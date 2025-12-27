@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.13;
+
+import {Test} from "forge-std/Test.sol";
+import {Stake} from "../src/Stake.sol";
+
+contract CounterTest is Test {
+    Stake public stake;
+
+
+receive() external payable{}
+
+    function setUp() public {
+        stake = new Stake();
+
+    }
+
+    function test_stake() public {
+        uint value = 10 ether;
+         stake.stake{value:value}();
+         assert(stake.totalStake()==value);
+    }
+
+function test_unstake() public {
+    uint value = 9 ether;
+stake.stake{value:value}();
+stake.unstake{value:value}(value);
+assert(stake.totalStake()==0);
+}
+}
