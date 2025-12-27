@@ -15,4 +15,15 @@ contract SamcoinTest is Test {
  function testInitialSupply() public {
 assert(samcoin.totalSupply() == 0);
     }
+
+function testMint() public {
+samcoin.mint(address(this), 200);
+assert(samcoin.totalSupply() == 200);
+}
+
+function test_fail_mint() public {
+vm.startPrank(address(samcoin));
+samcoin.mint(address(this), 200);
+assert(samcoin.totalSupply() == 200);
+}
 }
