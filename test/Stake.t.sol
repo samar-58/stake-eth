@@ -7,7 +7,7 @@ import {Stake} from "../src/Stake.sol";
 contract CounterTest is Test {
     Stake public stake;
 
-
+//to make this contract receive eth when called unstake
 receive() external payable{}
 
     function setUp() public {
