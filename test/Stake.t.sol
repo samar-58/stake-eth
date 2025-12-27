@@ -57,4 +57,15 @@ stake.stake{value:value}();
 vm.expectRevert("Insufficient stake");
 stake.unstake(12 ether);
 }
+
+function test_fail_unstake_user() public {
+uint value = 10 ether;
+address newUser = 0xb5886C64AeB3Cdfd90b66C3297D1256C2C8d27a0;
+vm.startPrank(newUser);
+vm.deal(newUser, value);
+stake.stake{value:value}();
+vm.expectRevert("Insufficient stake");
+stake.unstake(11 ether);
+
+}
 }
