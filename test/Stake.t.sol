@@ -12,14 +12,13 @@ receive() external payable{}
 
     function setUp() public {
         stake = new Stake();
-
     }
 
     function test_stake() public {
         uint value = 10 ether;
          stake.stake{value:value}();
          assert(stake.totalStake()==value);
-         assert(stake.stakesOf()== value);
+         assert(stake.stakesOf(address(this))== value);
     }
 
 function test_unstake() public {
@@ -27,6 +26,6 @@ uint value = 10 ether;
 stake.stake{value:value}();
 stake.unstake(1 ether);
 assert(stake.totalStake()== 9 ether);
-assert(stake.stakesOf()== 9 ether);
+assert(stake.stakesOf(address(this))== 9 ether);
 }
 }

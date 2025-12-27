@@ -26,7 +26,7 @@ totalStake -= _amount;
 require(sent,"Ether not sent");
 }
 
-function stakesOf() public view returns(uint){
-return stakes[msg.sender];
+function stakesOf(address _address) public view returns(uint){
+return stakes[_address];
 }
 }
