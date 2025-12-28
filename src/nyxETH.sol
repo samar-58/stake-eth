@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -17,11 +17,11 @@ contract nyxETH is ERC20 {
         _;
     }
 
-    function mint(address to, uint amount) public onlyContract() {
+    function mint(address to, uint amount) public onlyContract {
         _mint(to, amount);
     }
 
-    function changeStakingContract(address _address) public onlyContract() {
+    function changeStakingContract(address _address) public onlyContract {
         stakingContract = _address;
     }
 

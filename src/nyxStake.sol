@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
 interface InyxETH {
@@ -36,7 +36,8 @@ contract nyxStake {
             return;
         }
 
-        uint256 additionalReward = (user.stakedAmount * timeDiff) / REWARD_DIVISOR;
+        uint256 additionalReward = (user.stakedAmount * timeDiff) /
+            REWARD_DIVISOR;
         user.unclaimedRewards += additionalReward;
         user.lastUpdateTime = block.timestamp;
     }
@@ -52,7 +53,10 @@ contract nyxStake {
 
     function unstake(uint _amount) public {
         require(_amount > 0, "Invalid amount");
-        require(userInfo[msg.sender].stakedAmount >= _amount, "Insufficient stake");
+        require(
+            userInfo[msg.sender].stakedAmount >= _amount,
+            "Insufficient stake"
+        );
 
         _updateReward(msg.sender);
 
@@ -83,7 +87,8 @@ contract nyxStake {
             return user.unclaimedRewards;
         }
 
-        uint256 additionalReward = (user.stakedAmount * timeDiff) / REWARD_DIVISOR;
+        uint256 additionalReward = (user.stakedAmount * timeDiff) /
+            REWARD_DIVISOR;
         uint currentRewards = user.unclaimedRewards + additionalReward;
         return currentRewards;
     }
