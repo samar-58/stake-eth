@@ -7,7 +7,7 @@ contract nyxETH is ERC20 {
     address stakingContract;
     address owner;
 
-    constructor(address _address) ERC20("Samcoin", "SC") {
+    constructor(address _address) ERC20("NyxETH", "NYX") {
         stakingContract = _address;
         owner = msg.sender;
     }
