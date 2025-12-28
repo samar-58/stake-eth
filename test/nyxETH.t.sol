@@ -23,7 +23,7 @@ contract nyxETHTest is Test {
 
     function test_fail_mint() public {
         vm.startPrank(address(nyx));
-        vm.expectRevert("Not allowed to mint token");
+        vm.expectRevert("No authority");
         nyx.mint(address(this), 200);
         vm.stopPrank();
     }

@@ -2,16 +2,21 @@
 pragma solidity ^0.8.13;
 
 import {Test} from "forge-std/Test.sol";
-import {nyxStake} from "../src/nyxStake.sol";
+import {nyxStake, InyxETH} from "../src/nyxStake.sol";
+import {nyxETH} from "../src/nyxETH.sol";
 
 contract nyxStakeTest is Test {
     nyxStake public stake;
-
+    nyxETH public nyx;
 //to make this contract receive eth when called unstake
 receive() external payable{}
 
+//as both contract needs each other's address while deployment we deploy nyxETH with a dummy address then
+//put the nyx address while deploying stake and then changing contract address in nyx to the deployed one
     function setUp() public {
-        stake = new nyxStake();
+         nyx = new nyxETH(address(this)); //dummy contract address
+        stake = new nyxStake(InyxETH(address(nyx)));
+        nyx.changeStakingContract(address(stake)); //actual staking address
     }
 
     function test_stake() public {
@@ -66,6 +71,32 @@ vm.deal(newUser, value);
 stake.stake{value:value}();
 vm.expectRevert("Insufficient stake");
 stake.unstake(11 ether);
-
 }
+
+function test_get_rewards() public {
+uint value = 1 ether;
+stake.stake{value:value}();
+vm.warp(block.timestamp + 1);
+uint rewards = stake.getRewards();
+assert(rewards == 1 ether);
+}
+
+function test_complex_get_rewards() public {
+uint value = 1 ether;
+stake.stake{value:value}();
+vm.warp(block.timestamp + 1);
+stake.stake{value:value}();
+vm.warp(block.timestamp + 1);
+uint rewards = stake.getRewards();
+assert(rewards == 3 ether);
+}
+
+function test_claim_rewards() public {
+uint value = 1 ether;
+stake.stake{value:value}();
+vm.warp(block.timestamp + 1);
+stake.claimRewards();
+assert(nyx.balanceOf(address(this)) == 1 ether);
+}
+
 }

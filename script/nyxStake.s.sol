@@ -4,7 +4,7 @@ pragma solidity ^0.8.13;
 import {Script} from "forge-std/Script.sol";
 import {nyxStake} from "../src/nyxStake.sol";
 import {nyxETH} from "../src/nyxETH.sol";
-import {InyxETH} from "../src/InyxETH.sol";
+import {InyxETH} from "../src/nyxStake.sol";
 
 contract CounterScript is Script {
     nyxStake public stake;
@@ -15,12 +15,14 @@ contract CounterScript is Script {
     function run() public {
         vm.startBroadcast();
 
-        // Deploy nyxETH first with address(0) as placeholder
-        token = new nyxETH(address(0));
+        // Compute the address of nyxStake before deploying
+        address stakeAddress = vm.computeCreateAddress(msg.sender, vm.getNonce(msg.sender) + 1);
         
-        // Deploy nyxStake with the token
-        InyxETH tokenInterface = InyxETH(address(token));
-        stake = new nyxStake(tokenInterface);
+        // Deploy nyxETH with the computed nyxStake address
+        token = new nyxETH(stakeAddress);
+        
+        // Deploy nyxStake with the token address (cast to interface)
+        stake = new nyxStake(InyxETH(address(token)));
 
         vm.stopBroadcast();
     }

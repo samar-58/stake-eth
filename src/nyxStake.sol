@@ -7,7 +7,7 @@ interface InyxETH {
 
 contract nyxStake {
     uint public totalStake;
-    uint public constant REWARD_DIVISOR = 1000;
+    uint public constant REWARD_DIVISOR = 1;
 
     InyxETH public nyxETH;
 
@@ -19,10 +19,9 @@ contract nyxStake {
 
     mapping(address => UserInfo) public userInfo;
 
-    constructor(InyxETH _token){
-   nyxETH = _token;
+    constructor(InyxETH _token) {
+        nyxETH = _token;
     }
-
 
     function _updateReward(address _user) internal {
         UserInfo storage user = userInfo[_user];
