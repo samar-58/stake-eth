@@ -2,16 +2,16 @@
 pragma solidity ^0.8.13;
 
 import {Test} from "forge-std/Test.sol";
-import {Stake} from "../src/Stake.sol";
+import {nyxStake} from "../src/nyxStake.sol";
 
-contract CounterTest is Test {
-    Stake public stake;
+contract nyxStakeTest is Test {
+    nyxStake public stake;
 
 //to make this contract receive eth when called unstake
 receive() external payable{}
 
     function setUp() public {
-        stake = new Stake();
+        stake = new nyxStake();
     }
 
     function test_stake() public {
