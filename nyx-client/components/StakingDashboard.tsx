@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseEther, formatEther } from "viem";
 import { NYX_STAKE_ADDRESS, NYX_STAKE_ABI, NYX_ETH_ADDRESS, NYX_ETH_ABI } from "@/abi/contracts";
+import { Card } from "@/components/ui/Card";
+import { PrimaryButton } from "@/components/ui/PrimaryButton";
 
 export default function StakingDashboard() {
     const [stakeAmount, setStakeAmount] = useState("");
@@ -115,105 +117,133 @@ export default function StakingDashboard() {
     }
 
     return (
-        <div className="w-full max-w-lg mx-auto p-6 space-y-6">
-
+        <div className="w-full max-w-lg mx-auto space-y-6">
+            {/* Stats Cards */}
             <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-800 rounded-lg p-4">
-                    <p className="text-gray-400 text-sm">Total Staked</p>
-                    <p className="text-white text-xl font-mono">{formatValue(totalStake)} ETH</p>
-                </div>
-                <div className="bg-gray-800 rounded-lg p-4">
-                    <p className="text-gray-400 text-sm">Your Stake</p>
-                    <p className="text-white text-xl font-mono">{formatValue(userStake)} ETH</p>
-                </div>
+                <Card className="p-4">
+                    <p className="text-muted text-sm font-medium">Total Staked</p>
+                    <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+                        {formatValue(totalStake)} ETH
+                    </p>
+                </Card>
+                <Card className="p-4">
+                    <p className="text-muted text-sm font-medium">Your Stake</p>
+                    <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+                        {formatValue(userStake)} ETH
+                    </p>
+                </Card>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-900 to-indigo-900 rounded-lg p-4">
-                <div className="flex justify-between items-center">
+            {/* Rewards Card */}
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-start/20 to-brand-end/20 border border-brand-start/30 p-6 backdrop-blur-md">
+                <div className="absolute inset-0 bg-brand-start/5 animate-pulse" />
+                <div className="relative flex justify-between items-center z-10">
                     <div>
-                        <p className="text-gray-300 text-sm">Pending Rewards</p>
-                        <p className="text-white text-2xl font-mono">{formatValue(rewards)} NYX</p>
+                        <p className="text-brand-end/80 text-sm font-semibold uppercase tracking-wider">Pending Rewards</p>
+                        <p className="text-white text-3xl font-mono mt-1 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+                            {formatValue(rewards)} <span className="text-sm text-brand-end">NYX</span>
+                        </p>
+                        <p className="text-muted text-xs mt-2">Balance: {formatValue(nyxBalance)} NYX</p>
                     </div>
-                    <button
+                    <PrimaryButton
                         onClick={handleClaimRewards}
                         disabled={isPending || isConfirming || !rewards || rewards === 0n}
-                        className="bg-purple-600 hover:bg-purple-700 disabled:bg-gray-600 disabled:cursor-not-allowed px-4 py-2 rounded-lg text-white font-medium transition-colors"
+                        isLoading={isPending || isConfirming}
+                        className="bg-brand-start hover:bg-brand-end shadow-lg"
                     >
-                        {isPending || isConfirming ? "..." : "Claim"}
-                    </button>
-                </div>
-                <p className="text-gray-400 text-xs mt-2">NYX Balance: {formatValue(nyxBalance)} NYX</p>
-            </div>
-
-            <div className="bg-gray-800 rounded-lg p-4 space-y-3">
-                <p className="text-white font-medium">Stake ETH</p>
-                <div className="flex gap-2">
-                    <input
-                        type="number"
-                        placeholder="0.0"
-                        value={stakeAmount}
-                        onChange={(e) => setStakeAmount(e.target.value)}
-                        className="flex-1 bg-gray-700 text-white px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <button
-                        onClick={handleStake}
-                        disabled={isPending || isConfirming || !stakeAmount}
-                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed px-6 py-2 rounded-lg text-white font-medium transition-colors"
-                    >
-                        {isPending || isConfirming ? "..." : "Stake"}
-                    </button>
+                        Claim
+                    </PrimaryButton>
                 </div>
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-4 space-y-3">
-                <p className="text-white font-medium">Unstake ETH</p>
-                <div className="flex gap-2">
-                    <input
-                        type="number"
-                        placeholder="0.0"
-                        value={unstakeAmount}
-                        onChange={(e) => setUnstakeAmount(e.target.value)}
-                        className="flex-1 bg-gray-700 text-white px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <button
-                        onClick={handleUnstake}
-                        disabled={isPending || isConfirming || !unstakeAmount}
-                        className="bg-red-600 hover:bg-red-700 disabled:bg-gray-600 disabled:cursor-not-allowed px-6 py-2 rounded-lg text-white font-medium transition-colors"
-                    >
-                        {isPending || isConfirming ? "..." : "Unstake"}
-                    </button>
+            {/* Stake & Unstake Sections */}
+            <Card className="space-y-6">
+                {/* Stake */}
+                <div className="space-y-3">
+                    <div className="flex justify-between">
+                        <p className="text-foreground font-medium">Stake ETH</p>
+                    </div>
+                    <div className="flex gap-3">
+                        <div className="relative flex-1 group">
+                            <input
+                                type="number"
+                                placeholder="0.0"
+                                value={stakeAmount}
+                                onChange={(e) => setStakeAmount(e.target.value)}
+                                className="w-full bg-surface/50 border border-white/10 text-foreground px-4 py-3 rounded-xl outline-none focus:border-brand-start/50 focus:ring-1 focus:ring-brand-start/50 transition-all placeholder:text-muted/50 font-mono"
+                            />
+                            <div className="absolute right-3 top-3 text-muted text-sm font-mono pointer-events-none">ETH</div>
+                        </div>
+                        <PrimaryButton
+                            onClick={handleStake}
+                            disabled={isPending || isConfirming || !stakeAmount}
+                            isLoading={isPending || isConfirming}
+                        >
+                            Stake
+                        </PrimaryButton>
+                    </div>
                 </div>
-                <button
-                    onClick={() => setUnstakeAmount(formatEther(userStake || 0n))}
-                    className="text-gray-400 hover:text-white text-sm"
-                >
-                    Max: {formatValue(userStake)} ETH
-                </button>
-            </div>
 
-            {(isPending || isConfirming) && (
-                <div className="text-center text-yellow-400 text-sm">
-                    {isPending ? "Confirm in wallet..." : "Confirming transaction..."}
+                <div className="h-px bg-white/5" />
+
+                {/* Unstake */}
+                <div className="space-y-3">
+                    <div className="flex justify-between">
+                        <p className="text-foreground font-medium">Unstake ETH</p>
+                        <button
+                            onClick={() => setUnstakeAmount(formatEther(userStake || 0n))}
+                            className="text-muted hover:text-white text-xs transition-colors"
+                        >
+                            Max: {formatValue(userStake)}
+                        </button>
+                    </div>
+                    <div className="flex gap-3">
+                        <div className="relative flex-1 group">
+                            <input
+                                type="number"
+                                placeholder="0.0"
+                                value={unstakeAmount}
+                                onChange={(e) => setUnstakeAmount(e.target.value)}
+                                className="w-full bg-surface/50 border border-white/10 text-foreground px-4 py-3 rounded-xl outline-none focus:border-safe/50 focus:ring-1 focus:ring-safe/50 transition-all placeholder:text-muted/50 font-mono"
+                            />
+                            <div className="absolute right-3 top-3 text-muted text-sm font-mono pointer-events-none">ETH</div>
+                        </div>
+                        <button
+                            onClick={handleUnstake}
+                            disabled={isPending || isConfirming || !unstakeAmount}
+                            className="relative overflow-hidden rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 hover:bg-red-500/20 px-6 py-3 font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            {isPending || isConfirming ? "..." : "Unstake"}
+                        </button>
+                    </div>
                 </div>
-            )}
-            {isSuccess && hash && (
-                <div className="bg-gray-800 rounded-lg p-4 text-center space-y-2">
-                    <p className="text-green-400 text-sm">✓ Transaction confirmed!</p>
+            </Card>
+
+            {/* Transaction Status */}
+            {(isSuccess && hash) ? (
+                <div className="overflow-hidden rounded-xl border border-yield/20 bg-yield/10 p-4 text-center">
+                    <p className="text-yield text-sm font-medium flex items-center justify-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-yield animate-pulse" />
+                        Transaction confirmed!
+                    </p>
                     <a
                         href={`https://sepolia.etherscan.io/tx/${hash}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-400 hover:text-blue-300 text-xs font-mono break-all underline"
+                        className="text-yield/80 hover:text-yield text-xs font-mono break-all underline mt-1 block"
                     >
-                        {hash}
+                        View on Etherscan
                     </a>
                 </div>
-            )}
-            {error && (
-                <div className="text-center text-red-400 text-sm">
-                    Error: {error.message.slice(0, 50)}...
+            ) : error ? (
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-center text-red-400 text-sm">
+                    {error.message.slice(0, 60)}...
                 </div>
-            )}
+            ) : (isPending || isConfirming) ? (
+                <div className="text-center text-brand-end/80 text-sm animate-pulse">
+                    Processing transaction...
+                </div>
+            ) : null}
         </div>
     );
 }

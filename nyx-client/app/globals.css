@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The Void (Background) */
+  --background: #020617;
+  
+  /* Surface (Card Bg) */
+  --surface: #0F172A;
+  
+  /* Text */
+  --foreground: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  /* Brand Colors */
+  --color-primary-start: #7C3AED;
+  --color-primary-end: #A855F7;
+  
+  /* Action/Safe */
+  --color-secondary: #22D3EE;
+  
+  /* Yield/Accent */
+  --color-accent: #10B981;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--text-muted);
+  
+  --color-brand-start: var(--color-primary-start);
+  --color-brand-end: var(--color-primary-end);
+  
+  --color-safe: var(--color-secondary);
+  --color-yield: var(--color-accent);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif; /* We will swap this for Inter/Satoshi later if available */
 }
