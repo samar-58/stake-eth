@@ -1,5 +1,22 @@
+# Environment variables
 .env
-cache/
-out/
-broadcast/
-node_modules/
+.env.local
+.env*.local
+
+# Contracts (nyx-contracts)
+nyx-contracts/cache/
+nyx-contracts/out/
+nyx-contracts/broadcast/
+nyx-contracts/node_modules/
+
+# Client (nyx-client)
+nyx-client/.next
+nyx-client/node_modules/
+nyx-client/.env*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,38 +1,32 @@
-# nyxStake - ETH Staking Protocol
+# Nyx Stake - ETH Staking Protocol
 
-A decentralized staking protocol built on Ethereum that allows users to stake ETH and earn NyxETH (NYX) rewards over time.
+A monorepo containing the smart contracts and frontend client for the Nyx ETH staking protocol.
 
-## 🚀 Deployed Contracts (Sepolia Testnet)
+## 📁 Project Structure
 
-- **nyxStake:** [`0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22`](https://sepolia.etherscan.io/address/0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22)
-- **NyxETH Token:** [`0x6bedbf75b057bb866d869845bbd90304be89f674`](https://sepolia.etherscan.io/address/0x6bedbf75b057bb866d869845bbd90304be89f674)
+```
+stake-eth/
+├── nyx-contracts/    # Smart contracts (Foundry)
+│   ├── src/          # Contract source files
+│   ├── test/         # Test files
+│   ├── script/       # Deployment scripts
+│   └── ...
+│
+└── nyx-client/       # Frontend client (Next.js)
+    ├── app/          # Next.js app directory
+    └── ...
+```
 
-## ✨ Features
+## 🚀 Quick Start
 
-- **Stake ETH** - Deposit any amount of ETH to start earning rewards
-- **Earn Rewards** - Accumulate NyxETH tokens based on staking duration
-- **Unstake Anytime** - No lock-up period, withdraw whenever you want
-- **Claim Rewards** - Collect your earned NyxETH tokens at any time
-
-## 🛠️ Built With
-
-- [Solidity](https://soliditylang.org/) - Smart contract language
-- [Foundry](https://book.getfoundry.sh/) - Development framework
-- [OpenZeppelin](https://openzeppelin.com/) - Security libraries
-
-## 📦 Installation
+### Smart Contracts (`nyx-contracts`)
 
 ```bash
-# Clone the repository
-git clone https://github.com/samar-58/stake-eth.git
-cd stake-eth
+cd nyx-contracts
 
 # Install dependencies
 npm install
-```
-## 🔨 Development
 
-```bash
 # Build contracts
 forge build
 
@@ -47,6 +41,35 @@ forge script script/nyxStake.s.sol:CounterScript \
   --broadcast --verify
 ```
 
+### Frontend Client (`nyx-client`)
+
+```bash
+cd nyx-client
+
+# Install dependencies
+bun install
+
+# Run development server
+bun dev
+
+# Build for production
+bun run build
+```
+
+## 📦 Components
+
+### nyx-contracts
+Smart contracts for the ETH staking protocol built with Foundry. See [nyx-contracts/README.md](./nyx-contracts/README.md) for detailed documentation.
+
+### nyx-client
+Next.js frontend application for interacting with the staking protocol. Built with React, TypeScript, and Tailwind CSS.
+
+## 🔗 Deployed Contracts (Sepolia Testnet)
+
+- **nyxStake:** [`0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22`](https://sepolia.etherscan.io/address/0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22)
+- **NyxETH Token:** [`0x6bedbf75b057bb866d869845bbd90304be89f674`](https://sepolia.etherscan.io/address/0x6bedbf75b057bb866d869845bbd90304be89f674)
+
 ## 📄 License
 
 MIT
+
