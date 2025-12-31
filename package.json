@@ -1,0 +1,14 @@
+{
+    "name": "stake-eth",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Nyx Stake - ETH Staking Protocol Monorepo",
+    "scripts": {
+        "dev": "cd nyx-client && bun dev",
+        "build": "cd nyx-client && bun run build",
+        "start": "cd nyx-client && bun start"
+    },
+    "workspaces": [
+        "nyx-client"
+    ]
+}
