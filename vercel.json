@@ -1,0 +1,6 @@
+{
+    "buildCommand": "cd nyx-client && bun run build",
+    "outputDirectory": "nyx-client/out",
+    "installCommand": "cd nyx-client && bun install",
+    "framework": null
+}
