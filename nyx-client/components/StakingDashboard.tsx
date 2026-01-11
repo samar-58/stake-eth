@@ -17,13 +17,6 @@ export default function StakingDashboard() {
     // Wait for transaction confirmation
     const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash });
 
-    // Read total staked in contract
-    const { data: totalStake, refetch: refetchTotal } = useReadContract({
-        address: NYX_STAKE_ADDRESS,
-        abi: NYX_STAKE_ABI,
-        functionName: "totalStake",
-    });
-
     // Read user's staked amount
     const { data: userStake, refetch: refetchUserStake } = useReadContract({
         address: NYX_STAKE_ADDRESS,
@@ -53,7 +46,6 @@ export default function StakingDashboard() {
     // Refetch data when transaction succeeds
     useEffect(() => {
         if (isSuccess) {
-            refetchTotal();
             refetchUserStake();
             refetchRewards();
             refetchNyxBalance();
@@ -119,20 +111,12 @@ export default function StakingDashboard() {
     return (
         <div className="w-full max-w-lg mx-auto space-y-6">
             {/* Stats Cards */}
-            <div className="grid grid-cols-2 gap-4">
-                <Card className="p-4">
-                    <p className="text-muted text-sm font-medium">Total Staked</p>
-                    <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
-                        {formatValue(totalStake)} ETH
-                    </p>
-                </Card>
-                <Card className="p-4">
-                    <p className="text-muted text-sm font-medium">Your Stake</p>
-                    <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
-                        {formatValue(userStake)} ETH
-                    </p>
-                </Card>
-            </div>
+            <Card className="p-4">
+                <p className="text-muted text-sm font-medium">Your Stake</p>
+                <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+                    {formatValue(userStake)} ETH
+                </p>
+            </Card>
 
             {/* Rewards Card */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-start/20 to-brand-end/20 border border-brand-start/30 p-6 backdrop-blur-md">
