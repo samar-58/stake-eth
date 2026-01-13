@@ -119,13 +119,7 @@ export default function StakingDashboard() {
     return (
         <div className="w-full max-w-lg mx-auto space-y-6">
             {/* Stats Cards */}
-            <div className="grid grid-cols-2 gap-4">
-                <Card className="p-4">
-                    <p className="text-muted text-sm font-medium">Total Staked</p>
-                    <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
-                        {formatValue(totalStake)} ETH
-                    </p>
-                </Card>
+            <div className="grid grid-cols-1 gap-4">
                 <Card className="p-4">
                     <p className="text-muted text-sm font-medium">Your Stake</p>
                     <p className="text-foreground text-xl font-mono mt-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
