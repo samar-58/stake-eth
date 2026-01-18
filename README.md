@@ -1,23 +1,14 @@
 # Nyx Stake - ETH Staking Protocol
 
-A monorepo containing the smart contracts and frontend client for the Nyx ETH staking protocol.
-
-## 📁 Project Structure
-
-```
-stake-eth/
-├── nyx-contracts/    # Smart contracts (Foundry)
-│   ├── src/          # Contract source files
-│   ├── test/         # Test files
-│   ├── script/       # Deployment scripts
-│   └── ...
-│
-└── nyx-client/       # Frontend client (Next.js)
-    ├── app/          # Next.js app directory
-    └── ...
-```
+A modern, comprehensive ETH staking protocol built on Ethereum. Stake ETH and earn NyxETH rewards with a user-friendly interface.
 
 ## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- Foundry (for contract development)
+- MetaMask or compatible wallet
 
 ### Smart Contracts (`nyx-contracts`)
 
@@ -56,20 +47,82 @@ bun dev
 bun run build
 ```
 
-## 📦 Components
+## 💰 Staking Features
 
-### nyx-contracts
-Smart contracts for the ETH staking protocol built with Foundry. See [nyx-contracts/README.md](./nyx-contracts/README.md) for detailed documentation.
+- **Stake ETH**: Deposit ETH to start earning rewards
+- **Earn Rewards**: Receive NyxETH tokens as staking rewards
+- **Flexible Unstaking**: Withdraw your ETH anytime
+- **Real-time Rewards**: View accumulated rewards in real-time
+- **Multi-user Support**: Multiple users can stake simultaneously
 
-### nyx-client
-Next.js frontend application for interacting with the staking protocol. Built with React, TypeScript, and Tailwind CSS.
+## 📊 Protocol Details
 
-## 🔗 Deployed Contracts (Sepolia Testnet)
+- **Reward Rate**: 1 ETH per second per staked ETH
+- **Token**: NyxETH (ERC20 rewards token)
+- **Network**: Ethereum Sepolia (Testnet)
+- **Contracts**: 
+  - [nyxStake](https://sepolia.etherscan.io/address/0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22)
+  - [NyxETH Token](https://sepolia.etherscan.io/address/0x6bedbf75b057bb866d869845bbd90304be89f674)
 
-- **nyxStake:** [`0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22`](https://sepolia.etherscan.io/address/0xc1b11A16DcdBCaB3F13EE37f41e85B7fF5800a22)
-- **NyxETH Token:** [`0x6bedbf75b057bb866d869845bbd90304be89f674`](https://sepolia.etherscan.io/address/0x6bedbf75b057bb866d869845bbd90304be89f674)
+## 🏗️ Architecture
+
+### Smart Contracts
+- **nyxStake.sol**: Main staking contract with reward logic
+- **nyxETH.sol**: ERC20 token for distributing rewards
+- **Comprehensive Testing**: 40+ test cases covering all scenarios
+
+### Frontend
+- **Next.js 16**: Modern React framework
+- **TypeScript**: Type-safe development
+- **Tailwind CSS**: Utility-first styling
+- **Ethers.js**: Ethereum blockchain interaction
+
+## 🔧 Development
+
+### Contract Development
+- Built with Foundry framework
+- OpenZeppelin contracts for security
+- Comprehensive test suite with Foundry
+
+### Frontend Development
+- Next.js App Router
+- TypeScript for type safety
+- Modern React patterns
+- Responsive design with Tailwind CSS
+
+## 📁 Project Structure
+
+```
+stake-eth/
+├── nyx-contracts/    # Smart contracts (Foundry)
+│   ├── src/          # Contract source files
+│   │   ├── nyxStake.sol    # Main staking contract
+│   │   └── nyxETH.sol      # ERC20 rewards token
+│   ├── test/         # Comprehensive test suite
+│   ├── script/       # Deployment scripts
+│   └── foundry.toml  # Foundry configuration
+│
+└── nyx-client/       # Frontend client (Next.js)
+    ├── app/          # Next.js app directory
+    │   ├── layout.tsx    # Main layout
+    │   ├── page.tsx      # Landing page
+    │   └── globals.css   # Global styles
+    ├── public/       # Static assets
+    └── package.json  # Frontend dependencies
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests: `forge test` (contracts) or `bun run lint` (frontend)
+5. Submit a pull request
 
 ## 📄 License
 
-MIT
+MIT License
 
+## 🚨 Disclaimer
+
+This is a test implementation on Sepolia testnet. The reward rates are designed for testing purposes and are not economically sustainable for production use. Always do your own research before interacting with any blockchain protocol.
